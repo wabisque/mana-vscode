@@ -1,6 +1,6 @@
 # Mana for VS Code
 
-Highlighting for Mana's single-file components, `.mana` files (F1, F8).
+Highlighting for [Mana](https://github.com/innova-ghx/mana-framework)'s single-file components, `.mana` files.
 
 - **The template** is read as Mana reads it. HTML's elements and components look different: a name with a capital or a dash (`<Picker>`, `<Teleport>`, `<router-view>`) is a component. `m-if`, `m-else-if`, `m-else` and `m-for` read as keywords. The value of a directive (`m-model`, `:to`, `@click`, `#option`, `m-on:[name]`, custom ones) and what's inside `{{ }}` are coloured as TypeScript, not as strings. Modifiers (`.prevent`) and character references (`&amp;`) have colours of their own.
 - **`<script lang="ts">`** is TypeScript, and `<script>` without `lang` is JavaScript. **`<style>`** and **`<style scoped>`** are CSS. All three use VS Code's own grammars for those languages.
@@ -9,17 +9,19 @@ The extension only adds colours. It reports no errors and offers no completion; 
 
 ## Installing it
 
-This folder is the whole extension. Package it, then install the package:
+Each version's `.vsix` is attached to its release on GitHub (Releases, in this repository). Download it,
+then install it:
 
 ```sh
-cd editors/vscode
-npx @vscode/vsce package --skip-license
 code --install-extension mana-0.1.0.vsix
 ```
 
-Without the `code` command, open the Extensions view, then "…" → "Install from VSIX…" and pick `mana-0.1.0.vsix`. Reload the window, and `.mana` files open as Mana.
+Without the `code` command, open the Extensions view, then "…" → "Install from VSIX…" and pick the file.
+Reload the window, and `.mana` files open as Mana. Any push's `.vsix` is also kept with its CI run for 30
+days, under the run's artifacts.
 
-After changing the grammar, bump `version` in `package.json` and do the same again.
+Its ID is `mana-js.mana`. A copy installed before it moved here is `ighx.mana`, which VS Code treats as
+another extension: uninstall that one.
 
 ## Optional settings
 
@@ -34,3 +36,31 @@ Emmet's abbreviations in templates:
 `syntaxes/mana.tmLanguage.json` is a TextMate grammar, the kind VS Code highlights with. Each rule has a `comment` saying what it matches. The file's blocks are found first. A template's start and end tags, attributes, directives and `{{ }}` are matched by rules of its own, and the TypeScript inside them is handed to VS Code's TypeScript grammar (`source.ts#expression`; an event's value, which may be statements, to all of `source.ts`). A `<template>` inside the template opens and closes as a pair, as Mana's lexer counts them, so the file's own `</template>` is found where it is.
 
 `language-configuration.json` gives `.mana` files HTML's comments, brackets and auto-closing quotes.
+
+## Working on it
+
+```sh
+npm install
+npm test
+npm run package
+```
+
+`npm test` runs the grammar's suites (`tests/`) on `vscode-textmate`, the TextMate engine VS Code runs, so
+a change to the grammar can be checked without opening VS Code. `npm run package` makes the `.vsix`, which
+`code --install-extension` installs, to try it.
+
+## Releasing
+
+1. In [CHANGELOG.md](CHANGELOG.md), move what's under **Unreleased** under the new version, dated:
+   `## [0.2.0] - 2026-12-01`. Commit it.
+2. Run `npm version 0.2.0` (or `npm version minor`). It sets the version in `package.json`, commits it,
+   and tags the commit `v0.2.0`.
+3. Push the branch with its tag: `git push --follow-tags`.
+
+CI then runs the suites, packages the extension and makes the version's GitHub release, with the
+changelog's entry as its notes and the `.vsix` attached. It stops if the tag isn't `package.json`'s
+version, or the changelog has no dated entry for it.
+
+## Licence
+
+Like Mana, the extension is private for now (`UNLICENSED`); its licence is settled with Mana's.

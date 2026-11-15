@@ -1,1 +1,7 @@
 *.vsix
+.github/**
+.gitignore
+.nvmrc
+node_modules/**
+tests/**
+package-lock.json

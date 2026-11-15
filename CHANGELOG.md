@@ -1,0 +1,30 @@
+# Changelog
+
+Every release of Mana's VS Code extension, newest first. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/).
+
+Changes go under **Unreleased** as they're made. A release moves them under its own version and date,
+which the release workflow checks, and uses as the release's notes (see "Releasing" in the README).
+
+## [Unreleased]
+
+### Changed
+
+- The extension has a repository of its own, `mana-vscode`, out of Mana's.
+- Its publisher is `mana-js`, so its ID is `mana-js.mana`. A copy installed as `ighx.mana` is another
+  extension to VS Code: uninstall it once.
+- CI packages it on every push, and attaches it to a GitHub release for each version tag.
+
+## [0.1.0] - 2026-11-14
+
+### Added
+
+- Highlighting for `.mana` files: the template as Mana reads it — HTML's elements and components told
+  apart, `m-if`, `m-else-if`, `m-else` and `m-for` as keywords, directives' values and `{{ }}` as
+  TypeScript, modifiers and character references — and the script and styles by VS Code's TypeScript,
+  JavaScript and CSS grammars.
+- HTML's comments, brackets and auto-closing quotes for `.mana` files.
+
+[Unreleased]: https://github.com/innova-ghx/mana-vscode/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/innova-ghx/mana-vscode/tree/v0.1.0

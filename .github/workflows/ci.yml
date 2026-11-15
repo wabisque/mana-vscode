@@ -1,0 +1,84 @@
+# The extension's continuous integration (M1, step 4). Every push and pull request runs the grammar's
+# suites and packages the extension, the .vsix kept with the run for 30 days. A version tag (`v0.2.0`),
+# made by `npm version`, also attaches it to a GitHub release, with the changelog's entry as its notes.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+
+# A newer push to the same branch or pull request makes an older run pointless, so that one is cancelled.
+# A tag's run never is: it may be releasing.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test and package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run package
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vsix
+          path: "*.vsix"
+          retention-days: 30
+
+  release:
+    name: Release on GitHub
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Making a release and attaching a file to it writes to the repository.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Check the tag is package.json's version
+        run: |
+          version=$(node -p 'require("./package.json").version')
+
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but package.json's version is $version."
+            exit 1
+          fi
+      - name: Take the changelog's entry for it, for the release's notes
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+
+          awk -v heading="^## \\\\[${version//./\\\\.}\\\\] - [0-9]{4}-[0-9]{2}-[0-9]{2}$" '
+            $0 ~ heading { found = 1; next }
+            found && /^## / { exit }
+            found && /^\[[^]]+\]: / { exit }
+            found { print }
+          ' CHANGELOG.md > notes.md
+
+          if [ ! -s notes.md ] || ! grep -q '[^[:space:]]' notes.md; then
+            echo "::error::CHANGELOG.md has no entry headed \"## [$version] - YYYY-MM-DD\", or it's empty."
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run package
+      - name: Make the release, with the .vsix
+        run: gh release create "$GITHUB_REF_NAME" "mana-${GITHUB_REF_NAME#v}.vsix" --title "$GITHUB_REF_NAME" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
