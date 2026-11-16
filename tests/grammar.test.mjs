@@ -67,3 +67,12 @@ const spread = tokenize(`<template>
 check("a tag over several lines: its attributes still read as directives", has(spread, ":", "entity.other.attribute-name.shorthand.mana", 3) && has(spread, "busy", "source.ts.embedded.mana"));
 check("…an event's value over several lines, TypeScript throughout", spread.filter(token => token.line >= 5 && token.line <= 6 && token.text.trim()).every(token => token.scopes.includes("source.ts.embedded.mana")), JSON.stringify(spread.filter(token => token.line == 5)));
 check("…and {{ }} over several lines", spread.some(token => token.line == 9 && token.text.includes("label") && token.scopes.includes("source.ts.embedded.mana")));
+
+// ---------- <script setup> ----------
+const setup = tokenize(`<script setup lang="ts">
+const typed: number = defineProps({});
+</script>
+<script setup>
+let plain = defineEmits([]);
+</script>`);
+check("<script setup lang=\"ts\"> is TypeScript and <script setup> JavaScript, `setup` an attribute", has(setup, "const typed: number = defineProps({});", "source.ts") && has(setup, "let plain = defineEmits([]);", "source.js") && has(setup, "setup", "entity.other.attribute-name.html", 1));
