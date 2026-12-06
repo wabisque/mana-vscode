@@ -51,15 +51,16 @@ a change to the grammar can be checked without opening VS Code. `npm run package
 
 ## Releasing
 
-1. In [CHANGELOG.md](CHANGELOG.md), move what's under **Unreleased** under the new version, dated:
+1. On `main`: CI runs only for `main` (a push to it, a pull request into it), and a tag makes a release only if its commit is on `main`. Merge the branch into `main` first, and release from there.
+2. In [CHANGELOG.md](CHANGELOG.md), move what's under **Unreleased** under the new version, dated:
    `## [0.2.0] - 2026-12-01`. Commit it.
-2. Run `npm version 0.2.0` (or `npm version minor`). It sets the version in `package.json`, commits it,
+3. Run `npm version 0.2.0` (or `npm version minor`). It sets the version in `package.json`, commits it,
    and tags the commit `v0.2.0`.
-3. Push the branch with its tag: `git push --follow-tags`.
+4. Push the branch with its tag: `git push --follow-tags`.
 
 CI then runs the suites, packages the extension and makes the version's GitHub release, with the
 changelog's entry as its notes and the `.vsix` attached. It stops if the tag isn't `package.json`'s
-version, or the changelog has no dated entry for it.
+version, its commit isn't on `main`, or the changelog has no dated entry for it.
 
 ## Licence
 
