@@ -20,3 +20,11 @@ check("its repository is wabisque/mana-vscode, in the manifest and where it link
 check("npm can't publish it: it's a .vsix", manifest.private === true);
 check(".mana files are the mana language, with the grammar for source.mana", language.id == "mana" && language.extensions.join() == ".mana" && grammar.language == "mana" && grammar.scopeName == "source.mana" && grammar.path == "./syntaxes/mana.tmLanguage.json");
 check("…and the grammar it names is that one", JSON.parse(readFileSync(new URL(`../${grammar.path}`, import.meta.url), "utf8")).scopeName == "source.mana");
+
+// The Marketplace job (M21): after the release, only for a tag, with a token from a secret, and without one only a warning.
+const workflow = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
+const marketplace = workflow.slice(workflow.indexOf("\n  marketplace:"));
+check("a tag publishes to the Marketplace, after the release has made its checks", /needs: release\n\s+if: startsWith\(github\.ref, 'refs\/tags\/v'\)/.test(marketplace));
+check("…with the token from the secret VSCE_PAT, never written in the file", /VSCE_PAT: \$\{\{ secrets\.VSCE_PAT \}\}/.test(marketplace) && !/VSCE_PAT: [^$\s]/.test(workflow));
+check("…publishing the .vsix it packaged, by its path", /vsce publish --packagePath "mana-\$\{GITHUB_REF_NAME#v\}\.vsix"/.test(marketplace));
+check("…and without the secret it only warns, so a tag still releases", /::warning::The secret VSCE_PAT isn't set/.test(marketplace) && (marketplace.match(/if: steps\.token\.outputs\.present == 'true'/g) ?? []).length == 3);
