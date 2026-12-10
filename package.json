@@ -4,12 +4,17 @@
   "description": "Highlighting for Mana's single-file components (.mana files)",
   "version": "0.1.0",
   "publisher": "mana-js",
-  "license": "UNLICENSED",
+  "author": "Innova GHX",
+  "license": "MIT",
   "private": true,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/innova-ghx/mana-vscode.git"
+    "url": "git+https://github.com/wabisque/mana-vscode.git"
   },
+  "bugs": {
+    "url": "https://github.com/wabisque/mana-vscode/issues"
+  },
+  "homepage": "https://github.com/wabisque/mana-vscode#readme",
   "engines": {
     "vscode": "^1.80.0",
     "node": ">=22"
@@ -19,7 +24,7 @@
   ],
   "scripts": {
     "test": "node --test \"tests/**/*.test.mjs\"",
-    "package": "vsce package --skip-license"
+    "package": "vsce package"
   },
   "contributes": {
     "languages": [
