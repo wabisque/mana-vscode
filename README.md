@@ -62,6 +62,8 @@ CI then runs the suites, packages the extension and makes the version's GitHub r
 changelog's entry as its notes and the `.vsix` attached. It stops if the tag isn't `package.json`'s
 version, its commit isn't on `main`, or the changelog has no dated entry for it.
 
+Once the release is made, CI also publishes the same version to the Visual Studio Marketplace, as `mana-js.mana`. That needs the repository secret `VSCE_PAT`: a Marketplace personal access token for the `mana-js` publisher (an Azure DevOps token with the Marketplace "Manage" scope, for all accessible organisations). Until it's set, the job says so in a warning and the tag still makes its GitHub release; once it is, re-run that job.
+
 ## Licence
 
 MIT, as Mana's: see [LICENSE](LICENSE). The package stays `private` in `package.json` so that npm never publishes it (it's a VS Code extension, packaged as a `.vsix`); that has nothing to do with its licence.
