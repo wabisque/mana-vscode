@@ -1,6 +1,6 @@
 # Mana for VS Code
 
-Highlighting for [Mana](https://github.com/innova-ghx/mana-framework)'s single-file components, `.mana` files.
+Highlighting for [Mana](https://github.com/wabisque/mana-framework)'s single-file components, `.mana` files.
 
 - **The template** is read as Mana reads it. HTML's elements and components look different: a name with a capital or a dash (`<Picker>`, `<Teleport>`, `<router-view>`) is a component. `m-if`, `m-else-if`, `m-else` and `m-for` read as keywords. The value of a directive (`m-model`, `:to`, `@click`, `#option`, `m-on:[name]`, custom ones) and what's inside `{{ }}` are coloured as TypeScript, not as strings. Modifiers (`.prevent`) and character references (`&amp;`) have colours of their own.
 - **`<script lang="ts">`** is TypeScript, and `<script>` without `lang` is JavaScript. **`<style>`** and **`<style scoped>`** are CSS. All three use VS Code's own grammars for those languages.
@@ -64,4 +64,4 @@ version, its commit isn't on `main`, or the changelog has no dated entry for it.
 
 ## Licence
 
-Like Mana, the extension is private for now (`UNLICENSED`); its licence is settled with Mana's.
+MIT, as Mana's: see [LICENSE](LICENSE). The package stays `private` in `package.json` so that npm never publishes it (it's a VS Code extension, packaged as a `.vsix`); that has nothing to do with its licence.

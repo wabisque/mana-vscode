@@ -11,6 +11,8 @@ which the release workflow checks, and uses as the release's notes (see "Releasi
 
 ### Changed
 
+- **Licensed MIT**, as Mana is: a `LICENSE` file (Copyright Innova GHX, as every Mana and Coven package), `"license": "MIT"` and an author in `package.json`, and the README says so. It was `UNLICENSED` while Mana was private. `npm run package` no longer needs `--skip-license`.
+- Its repository is `wabisque/mana-vscode`, in `package.json` (with `bugs` and `homepage`), the README's link to Mana and this changelog's links; they pointed at `innova-ghx`.
 - The extension has a repository of its own, `mana-vscode`, out of Mana's.
 - Its publisher is `mana-js`, so its ID is `mana-js.mana`. A copy installed as `ighx.mana` is another
   extension to VS Code: uninstall it once.
@@ -26,5 +28,5 @@ which the release workflow checks, and uses as the release's notes (see "Releasi
   JavaScript and CSS grammars.
 - HTML's comments, brackets and auto-closing quotes for `.mana` files.
 
-[Unreleased]: https://github.com/innova-ghx/mana-vscode/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/innova-ghx/mana-vscode/tree/v0.1.0
+[Unreleased]: https://github.com/wabisque/mana-vscode/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/wabisque/mana-vscode/tree/v0.1.0
