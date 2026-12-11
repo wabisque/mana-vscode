@@ -2,7 +2,7 @@
   "name": "mana-vscode",
   "displayName": "Mana JS",
   "description": "Highlighting for Mana's single-file components (.mana files)",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "publisher": "mana-js",
   "author": "Innova GHX",
   "license": "MIT",
