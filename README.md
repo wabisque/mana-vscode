@@ -62,7 +62,7 @@ CI then runs the suites, packages the extension and makes the version's GitHub r
 changelog's entry as its notes and the `.vsix` attached. It stops if the tag isn't `package.json`'s
 version, its commit isn't on `main`, or the changelog has no dated entry for it.
 
-Once the release is made, CI also publishes the same version to the Visual Studio Marketplace, as `mana-js.mana`. That needs the repository secret `VSCE_PAT`: a Marketplace personal access token for the `mana-js` publisher (an Azure DevOps token with the Marketplace "Manage" scope, for all accessible organisations). Until it's set, the job says so in a warning and the tag still makes its GitHub release; once it is, re-run that job.
+Once the release is made, CI also publishes the same version to the Visual Studio Marketplace, as `mana-js.mana`, by [Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension): no token is stored anywhere. The job asks GitHub for an OpenID Connect token and `vsce publish --oidc` exchanges it with the Marketplace. That needs a policy on the `mana-js` publisher, made once at [marketplace.visualstudio.com/manage](https://marketplace.visualstudio.com/manage) (the publisher's **Trusted Publishing**, then **Create**): repository owner `wabisque`, repository `mana-vscode`, workflow `ci.yml`, and no environment. Without the policy the Marketplace refuses the exchange and that job fails, after the GitHub release has been made; make the policy and re-run the job.
 
 ## Licence
 

@@ -11,7 +11,7 @@ which the release workflow checks, and uses as the release's notes (see "Releasi
 
 ### Added
 
-- **Marketplace publishing.** A version tag also publishes the extension to the Visual Studio Marketplace (`mana-js.mana`), after its GitHub release, once the secret `VSCE_PAT` is set. Without it the job only warns, and the release is made as before.
+- **Marketplace publishing, by Trusted Publishing.** A version tag also publishes the extension to the Visual Studio Marketplace (`mana-js.mana`), after its GitHub release, with `vsce publish --oidc`: GitHub's OpenID Connect token is exchanged for a short-lived Marketplace credential, so no token is stored in the repository. It needs a Trusted Publishing policy on the `mana-js` publisher (repository `wabisque/mana-vscode`, workflow `ci.yml`); without one the job fails, after the release has been made. (Azure DevOps retired global personal access tokens on 2026-12-01, which a `VSCE_PAT` would have needed.)
 
 ### Changed
 
