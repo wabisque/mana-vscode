@@ -92,7 +92,7 @@ jobs:
       - run: npm ci
       - run: npm run package
       - name: Make the release, with the .vsix
-        run: gh release create "$GITHUB_REF_NAME" "mana-${GITHUB_REF_NAME#v}.vsix" --title "$GITHUB_REF_NAME" --notes-file notes.md
+        run: gh release create "$GITHUB_REF_NAME" "mana-vscode-${GITHUB_REF_NAME#v}.vsix" --title "$GITHUB_REF_NAME" --notes-file notes.md
         env:
           GH_TOKEN: ${{ github.token }}
 
@@ -120,4 +120,4 @@ jobs:
       - run: npm ci
       - run: npm run package
       - name: Publish to the Marketplace
-        run: npx --no-install vsce publish --oidc --packagePath "mana-${GITHUB_REF_NAME#v}.vsix"
+        run: npx --no-install vsce publish --oidc --packagePath "mana-vscode-${GITHUB_REF_NAME#v}.vsix"
