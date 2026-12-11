@@ -9,6 +9,8 @@ which the release workflow checks, and uses as the release's notes (see "Releasi
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-11
+
 ### Added
 
 - **Marketplace publishing, by Trusted Publishing.** A version tag also publishes the extension to the Visual Studio Marketplace (`mana-js.mana`), after its GitHub release, with `vsce publish --oidc`: GitHub's OpenID Connect token is exchanged for a short-lived Marketplace credential, so no token is stored in the repository. It needs a Trusted Publishing policy on the `mana-js` publisher (repository `wabisque/mana-vscode`, workflow `ci.yml`); without one the job fails, after the release has been made. (Azure DevOps retired global personal access tokens on 2026-12-01, which a `VSCE_PAT` would have needed.)
@@ -32,5 +34,6 @@ which the release workflow checks, and uses as the release's notes (see "Releasi
   JavaScript and CSS grammars.
 - HTML's comments, brackets and auto-closing quotes for `.mana` files.
 
-[Unreleased]: https://github.com/wabisque/mana-vscode/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/wabisque/mana-vscode/tree/v0.1.0
+[Unreleased]: https://github.com/wabisque/mana-vscode/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/wabisque/mana-vscode/tree/v0.2.0
+[0.1.0]: https://github.com/wabisque/mana-vscode/tree/2e3ab63
