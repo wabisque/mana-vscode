@@ -1,7 +1,7 @@
 # The extension's continuous integration (M1, step 4). Every push to main and pull request into it runs the grammar's
 # suites and packages the extension, the .vsix kept with the run for 30 days. A version tag (`v0.2.0`),
 # made by `npm version`, also attaches it to a GitHub release, with the changelog's entry as its notes, and publishes it to
-# the Marketplace once a token is set (M21).
+# the Marketplace, by Trusted Publishing with no stored token (M21, M22).
 name: CI
 
 # Only `main` is tested and packaged: a push to it, and a pull request into it (how work on `staging` is checked before it's merged). A version tag makes a release, and only if its commit is on
@@ -96,38 +96,28 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-  # The Marketplace listing (M21). It waits for the GitHub release, which has already checked the tag is on `main`, is
-  # package.json's version and has a changelog entry. Until the secret VSCE_PAT (a Marketplace personal access token for
-  # the `mana-js` publisher) exists it only says so, so a tag still makes its release.
+  # The Marketplace listing (M21, by Trusted Publishing from M22). It waits for the GitHub release, which has already
+  # checked the tag is on `main`, is package.json's version and has a changelog entry. No token is stored: the job asks
+  # GitHub for an OpenID Connect token (`id-token: write`), which `vsce publish --oidc` exchanges with the Marketplace
+  # for a credential that lasts 15 minutes. That works because the `mana-js` publisher has a Trusted Publishing policy
+  # for this repository and this file's name (ci.yml), made on marketplace.visualstudio.com/manage. Without the policy
+  # the exchange is refused and this job fails, after the GitHub release has been made; make the policy and re-run it.
   marketplace:
     name: Publish to the Marketplace
     needs: release
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
-      - name: Check a Marketplace token is set
-        id: token
-        run: |
-          if [ -z "$VSCE_PAT" ]; then
-            echo "::warning::The secret VSCE_PAT isn't set, so $GITHUB_REF_NAME was released on GitHub but not published to the Marketplace. Add it (a Marketplace token for the mana-js publisher), then re-run this job."
-            echo "present=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "present=true" >> "$GITHUB_OUTPUT"
-          fi
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
-      - if: steps.token.outputs.present == 'true'
-        run: npm ci
-      - if: steps.token.outputs.present == 'true'
-        run: npm run package
-      - if: steps.token.outputs.present == 'true'
-        name: Publish the .vsix that was released
-        run: npx --no-install vsce publish --packagePath "mana-${GITHUB_REF_NAME#v}.vsix"
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      - run: npm ci
+      - run: npm run package
+      - name: Publish to the Marketplace
+        run: npx --no-install vsce publish --oidc --packagePath "mana-${GITHUB_REF_NAME#v}.vsix"
