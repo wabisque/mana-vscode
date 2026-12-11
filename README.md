@@ -9,16 +9,24 @@ The extension only adds colours. It reports no errors and offers no completion; 
 
 ## Installing it
 
-Each version's `.vsix` is attached to its release on GitHub (Releases, in this repository). Download it,
-then install it:
+**From the Marketplace.** Open the Extensions view and search for "Mana JS", or run:
 
 ```sh
-code --install-extension mana-vscode-0.2.1.vsix
+code --install-extension mana-js.mana-vscode
 ```
 
-Without the `code` command, open the Extensions view, then "…" → "Install from VSIX…" and pick the file.
-Reload the window, and `.mana` files open as Mana. Any push's `.vsix` is also kept with its CI run for 30
-days, under the run's artifacts.
+Reload the window, and `.mana` files open as Mana. A new version can take several minutes to be found after it
+is released.
+
+**From a `.vsix`.** Each version's `.vsix` is also attached to its release on GitHub (Releases, in this
+repository). Download it, then install it:
+
+```sh
+code --install-extension mana-vscode-<version>.vsix
+```
+
+Without the `code` command, open the Extensions view, then "…" → "Install from VSIX…" and pick the file. Any
+push's `.vsix` is also kept with its CI run for 30 days, under the run's artifacts.
 
 Its ID is `mana-js.mana-vscode`, and it's listed as "Mana JS". The Marketplace already has an extension called
 `mana`, displayed as "Mana", from another publisher, so this one's `name` is `mana-vscode`. A copy installed from 0.2.0
