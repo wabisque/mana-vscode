@@ -20,8 +20,8 @@ Without the `code` command, open the Extensions view, then "…" → "Install fr
 Reload the window, and `.mana` files open as Mana. Any push's `.vsix` is also kept with its CI run for 30
 days, under the run's artifacts.
 
-Its ID is `mana-js.mana-vscode`. The Marketplace already has an extension called `mana` from another
-publisher, so this one's `name` is `mana-vscode`; its display name is still Mana. A copy installed from 0.2.0
+Its ID is `mana-js.mana-vscode`, and it's listed as "Mana JS". The Marketplace already has an extension called
+`mana`, displayed as "Mana", from another publisher, so this one's `name` is `mana-vscode`. A copy installed from 0.2.0
 is `mana-js.mana`, and one from before it moved here is `ighx.mana`: VS Code treats each as another extension,
 so uninstall it.
 

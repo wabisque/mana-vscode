@@ -9,6 +9,12 @@ which the release workflow checks, and uses as the release's notes (see "Releasi
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-11
+
+### Changed
+
+- **The extension's display name is "Mana JS", not "Mana".** The Marketplace accepted the name `mana-vscode` in 0.2.1 but refused the display name "Mana", which another publisher's extension has, so 0.2.1 was released on GitHub and not on the Marketplace. 0.2.2 is the first version that can be. The ID, `mana-js.mana-vscode`, is unchanged, and so is the language's name in VS Code, Mana.
+
 ## [0.2.1] - 2026-12-11
 
 ### Changed
@@ -40,7 +46,8 @@ which the release workflow checks, and uses as the release's notes (see "Releasi
   JavaScript and CSS grammars.
 - HTML's comments, brackets and auto-closing quotes for `.mana` files.
 
-[Unreleased]: https://github.com/wabisque/mana-vscode/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/wabisque/mana-vscode/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/wabisque/mana-vscode/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/wabisque/mana-vscode/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/wabisque/mana-vscode/tree/v0.2.0
 [0.1.0]: https://github.com/wabisque/mana-vscode/tree/2e3ab63
