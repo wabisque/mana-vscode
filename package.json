@@ -1,5 +1,5 @@
 {
-  "name": "mana",
+  "name": "mana-vscode",
   "displayName": "Mana",
   "description": "Highlighting for Mana's single-file components (.mana files)",
   "version": "0.2.0",

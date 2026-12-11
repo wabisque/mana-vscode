@@ -13,15 +13,17 @@ Each version's `.vsix` is attached to its release on GitHub (Releases, in this r
 then install it:
 
 ```sh
-code --install-extension mana-0.1.0.vsix
+code --install-extension mana-vscode-0.2.1.vsix
 ```
 
 Without the `code` command, open the Extensions view, then "…" → "Install from VSIX…" and pick the file.
 Reload the window, and `.mana` files open as Mana. Any push's `.vsix` is also kept with its CI run for 30
 days, under the run's artifacts.
 
-Its ID is `mana-js.mana`. A copy installed before it moved here is `ighx.mana`, which VS Code treats as
-another extension: uninstall that one.
+Its ID is `mana-js.mana-vscode`. The Marketplace already has an extension called `mana` from another
+publisher, so this one's `name` is `mana-vscode`; its display name is still Mana. A copy installed from 0.2.0
+is `mana-js.mana`, and one from before it moved here is `ighx.mana`: VS Code treats each as another extension,
+so uninstall it.
 
 ## Optional settings
 
@@ -62,7 +64,7 @@ CI then runs the suites, packages the extension and makes the version's GitHub r
 changelog's entry as its notes and the `.vsix` attached. It stops if the tag isn't `package.json`'s
 version, its commit isn't on `main`, or the changelog has no dated entry for it.
 
-Once the release is made, CI also publishes the same version to the Visual Studio Marketplace, as `mana-js.mana`, by [Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension): no token is stored anywhere. The job asks GitHub for an OpenID Connect token and `vsce publish --oidc` exchanges it with the Marketplace. That needs a policy on the `mana-js` publisher, made once at [marketplace.visualstudio.com/manage](https://marketplace.visualstudio.com/manage) (the publisher's **Trusted Publishing**, then **Create**): repository owner `wabisque`, repository `mana-vscode`, workflow `ci.yml`, and no environment. Without the policy the Marketplace refuses the exchange and that job fails, after the GitHub release has been made; make the policy and re-run the job.
+Once the release is made, CI also publishes the same version to the Visual Studio Marketplace, as `mana-js.mana-vscode`, by [Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension): no token is stored anywhere. The job asks GitHub for an OpenID Connect token and `vsce publish --oidc` exchanges it with the Marketplace. That needs a policy on the `mana-js` publisher, made once at [marketplace.visualstudio.com/manage](https://marketplace.visualstudio.com/manage) (the publisher's **Trusted Publishing**, then **Create**): repository owner `wabisque`, repository `mana-vscode`, workflow `ci.yml`, and no environment. Without the policy the Marketplace refuses the exchange and that job fails, after the GitHub release has been made; make the policy and re-run the job.
 
 ## Licence
 
