@@ -15,6 +15,7 @@ check("…exactly what VS Code needs, and the README, changelog and licence", fi
 const manifest = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 const language = manifest.contributes.languages[0], grammar = manifest.contributes.grammars[0];
 check("its ID: mana-js.mana-vscode (the Marketplace refused the name `mana`: another publisher has it)", `${manifest.publisher}.${manifest.name}` == "mana-js.mana-vscode");
+check("its display name is Mana JS: the Marketplace refused \"Mana\", which another publisher's extension has", manifest.displayName == "Mana JS");
 check("it's MIT, as Mana is, with a LICENSE that says so", manifest.license == "MIT" && /^MIT License/.test(readFileSync(new URL("../LICENSE", import.meta.url), "utf8")) && /Innova GHX/.test(readFileSync(new URL("../LICENSE", import.meta.url), "utf8")));
 check("its repository is wabisque/mana-vscode, in the manifest and where it links", manifest.repository.url == "git+https://github.com/wabisque/mana-vscode.git" && manifest.bugs.url == "https://github.com/wabisque/mana-vscode/issues" && !/github\.com[/:]innova-ghx/.test(readFileSync(new URL("../README.md", import.meta.url), "utf8") + readFileSync(new URL("../CHANGELOG.md", import.meta.url), "utf8") + JSON.stringify(manifest)));
 check("npm can't publish it: it's a .vsix", manifest.private === true);
