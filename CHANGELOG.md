@@ -9,6 +9,12 @@ which the release workflow checks, and uses as the release's notes (see "Releasi
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-11
+
+### Changed
+
+- **The README says how to install it from the Marketplace** (`code --install-extension mana-js.mana-vscode`), now that 0.2.2 is listed there; the Marketplace page shows the README of the published package, so this is the first version whose page does. Installing from a `.vsix` is described as before. Nothing in the extension itself changes.
+
 ## [0.2.2] - 2026-12-11
 
 ### Changed
@@ -46,7 +52,8 @@ which the release workflow checks, and uses as the release's notes (see "Releasi
   JavaScript and CSS grammars.
 - HTML's comments, brackets and auto-closing quotes for `.mana` files.
 
-[Unreleased]: https://github.com/wabisque/mana-vscode/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/wabisque/mana-vscode/compare/v0.2.3...HEAD
+[0.2.3]: https://github.com/wabisque/mana-vscode/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/wabisque/mana-vscode/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/wabisque/mana-vscode/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/wabisque/mana-vscode/tree/v0.2.0
